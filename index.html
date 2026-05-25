@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question Paper – Greenhouse & Post-Harvest Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #1a1917;
+    --surface2: #232220;
+    --border: #2e2c29;
+    --accent: #c8a45a;
+    --accent2: #7eb89a;
+    --accent3: #c46a5a;
+    --text: #e8e3d8;
+    --muted: #7a7568;
+    --correct: #4caf7d;
+    --answer-bg: #0d1f16;
+    --answer-border: #1f4a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,164,90,0.08) 0%, transparent 60%);
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    text-align: center;
+    padding: 56px 24px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(200,164,90,0.03) 40px,
+      rgba(200,164,90,0.03) 41px
+    );
+    pointer-events: none;
+  }
+  .dept {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    max-width: 700px;
+    margin: 0 auto 10px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ─── TAB BAR ─── */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 32px 24px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 50;
+  }
+  .tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all .25s;
+    position: relative;
+    bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tab[data-set="A"] .tab-badge { background: rgba(200,164,90,.15); color: var(--accent); }
+  .tab[data-set="B"] .tab-badge { background: rgba(126,184,154,.15); color: var(--accent2); }
+  .tab[data-set="C"] .tab-badge { background: rgba(196,106,90,.15); color: var(--accent3); }
+
+  /* ─── SET PANELS ─── */
+  .set-panel { display: none; max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  .set-panel.active { display: block; }
+
+  .set-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .set-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .set-A .set-badge { background: rgba(200,164,90,.12); color: var(--accent); border: 1px solid rgba(200,164,90,.25); }
+  .set-B .set-badge { background: rgba(126,184,154,.10); color: var(--accent2); border: 1px solid rgba(126,184,154,.25); }
+  .set-C .set-badge { background: rgba(196,106,90,.10); color: var(--accent3); border: 1px solid rgba(196,106,90,.25); }
+  .set-meta h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+  .set-meta p  { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+  /* ─── GLOBAL ANSWER TOGGLE ─── */
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 9px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all .2s;
+    background: none;
+  }
+  .btn-show  { border-color: var(--accent2); color: var(--accent2); }
+  .btn-show:hover  { background: rgba(126,184,154,.1); }
+  .btn-hide  { border-color: var(--muted); color: var(--muted); }
+  .btn-hide:hover  { background: rgba(255,255,255,.04); }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-divider {
+    margin: 36px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-divider span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── MCQ ─── */
+  .mcq-list { display: flex; flex-direction: column; gap: 4px; }
+  .mcq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .mcq-item:hover { border-color: rgba(200,164,90,.2); }
+  .mcq-q {
+    padding: 16px 20px 6px;
+    display: flex;
+    gap: 12px;
+  }
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 1px;
+    min-width: 26px;
+  }
+  .q-text { font-size: 14.5px; line-height: 1.65; }
+  .mcq-options {
+    padding: 6px 20px 14px 58px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+  }
+  .opt {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 3px 0;
+  }
+  .answer-row {
+    padding: 0 20px 14px 58px;
+    display: none;
+  }
+  .answer-row.visible { display: block; }
+  .answer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--correct);
+  }
+  .answer-chip::before { content: '✓'; font-size: 11px; }
+
+  /* ─── LONG QUESTIONS ─── */
+  .lq-list { display: flex; flex-direction: column; gap: 8px; }
+  .lq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .lq-head {
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .lq-head:hover { background: var(--surface2); }
+  .lq-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+    min-width: 26px;
+  }
+  .lq-text { font-size: 15px; line-height: 1.6; flex: 1; }
+  .lq-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 2px;
+    border: 1px solid rgba(200,164,90,.25);
+    padding: 2px 8px;
+    border-radius: 3px;
+    height: fit-content;
+  }
+  .lq-arrow {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 12px;
+    padding-top: 3px;
+    transition: transform .25s;
+  }
+  .lq-item.open .lq-arrow { transform: rotate(90deg); }
+  .lq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+  }
+  .lq-item.open .lq-answer { max-height: 2000px; }
+  .lq-answer-inner {
+    padding: 0 20px 22px 60px;
+    border-top: 1px solid var(--answer-border);
+    background: var(--answer-bg);
+  }
+  .lq-answer-inner h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--correct);
+    text-transform: uppercase;
+    padding: 14px 0 10px;
+  }
+  .lq-answer-inner p, .lq-answer-inner li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #bfb8a8;
+    margin-bottom: 8px;
+  }
+  .lq-answer-inner ul { padding-left: 20px; }
+  .lq-answer-inner strong { color: var(--text); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .mcq-options { grid-template-columns: 1fr; }
+    .tab { padding: 12px 16px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dept">Department of Agricultural Engineering</div>
+  <h1>Greenhouse Technology &amp; Post-Harvest Engineering</h1>
+  <div class="subtitle">Examination Question Paper &nbsp;|&nbsp; Three Sets</div>
+</header>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab active" data-set="A" onclick="switchSet('A')">
+    Set A <span class="tab-badge">Standard</span>
+  </button>
+  <button class="tab" data-set="B" onclick="switchSet('B')">
+    Set B <span class="tab-badge">Standard</span>
+  </button>
+  <button class="tab" data-set="C" onclick="switchSet('C')">
+    Set C <span class="tab-badge">Easy</span>
+  </button>
+</div>
+
+<!-- ══════════════════ SET A ══════════════════ -->
+<div id="set-A" class="set-panel set-A active">
+  <div class="set-header">
+    <div class="set-badge">A</div>
+    <div class="set-meta">
+      <h2>Set A — Standard</h2>
+      <p>30 MCQs (1 mark each) &nbsp;|&nbsp; 5 Long Questions (10 marks each)<br>
+         Time: 3 Hours &nbsp;|&nbsp; Max Marks: 80</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-show" onclick="showAll('A')">Show All Answers</button>
+    <button class="btn btn-hide" onclick="hideAll('A')">Hide All Answers</button>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-divider"><span>Section I — Multiple Choice Questions</span></div>
+  <div class="mcq-list" id="mcq-A">
+
+    <!-- Q1 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">01.</span><span class="q-text">Which of the following is the PRIMARY purpose of a greenhouse?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Store harvested crops</div><div class="opt">b) Create controlled micro-climate for plant growth</div>
+        <div class="opt">c) Reduce labour costs</div><div class="opt">d) Irrigate fields automatically</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Create controlled micro-climate for plant growth</div></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">02.</span><span class="q-text">A Quonset-type greenhouse is characterised by its:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) A-frame roof structure</div><div class="opt">b) Single-span gable shape</div>
+        <div class="opt">c) Semi-circular or half-round arch shape</div><div class="opt">d) Multi-span sawtooth profile</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Semi-circular or half-round arch shape</div></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">03.</span><span class="q-text">The "greenhouse effect" inside a structure is caused by:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Absorption of UV by chlorophyll</div><div class="opt">b) Entrapment of long-wave radiation by covering material</div>
+        <div class="opt">c) Evapotranspiration from soil</div><div class="opt">d) Wind speed reduction inside</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Entrapment of long-wave radiation by covering material</div></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">04.</span><span class="q-text">For site selection of a greenhouse, the MOST important orientation in the Northern Hemisphere is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) East–West ridge</div><div class="opt">b) North–South ridge</div>
+        <div class="opt">c) Diagonal NE–SW</div><div class="opt">d) Orientation does not matter</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) North–South ridge</div></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">05.</span><span class="q-text">Which covering material offers the HIGHEST light transmission among the following?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Polyethylene film</div><div class="opt">b) Polycarbonate sheets</div>
+        <div class="opt">c) Glass</div><div class="opt">d) Fibreglass reinforced plastic</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Glass (up to 90% PAR transmission)</div></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">06.</span><span class="q-text">Pad-and-fan cooling system in a greenhouse operates on the principle of:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Sensible heat exchange</div><div class="opt">b) Evaporative cooling</div>
+        <div class="opt">c) Refrigerant compression</div><div class="opt">d) Radiation shielding</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Evaporative cooling</div></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">07.</span><span class="q-text">In drip irrigation, water is delivered to the:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Entire field surface</div><div class="opt">b) Root zone of each plant</div>
+        <div class="opt">c) Aerial parts of the plant</div><div class="opt">d) Sub-surface drainage channels</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Root zone of each plant</div></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">08.</span><span class="q-text">Which irrigation method is MOST suitable for greenhouse-grown leafy vegetables?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Flood irrigation</div><div class="opt">b) Sprinkler/overhead irrigation</div>
+        <div class="opt">c) Furrow irrigation</div><div class="opt">d) Sub-surface drip</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Sprinkler/overhead irrigation</div></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">09.</span><span class="q-text">A Trombe wall in a passive solar greenhouse functions as a:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Ventilation duct</div><div class="opt">b) Thermal mass storage and radiant heater</div>
+        <div class="opt">c) Light diffuser</div><div class="opt">d) Humidity controller</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Thermal mass storage and radiant heater</div></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">10.</span><span class="q-text">Break-even analysis in greenhouse economics is used to find the point where:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Profit is maximum</div><div class="opt">b) Total revenue equals total cost</div>
+        <div class="opt">c) Fixed cost equals variable cost</div><div class="opt">d) Production is maximum</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Total revenue equals total cost</div></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">11.</span><span class="q-text">The angle of repose of a grain refers to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Angle at which grain germinates</div><div class="opt">b) Maximum angle at which grain pile remains stable without sliding</div>
+        <div class="opt">c) Angle of inclination of conveyors</div><div class="opt">d) Angle of light incidence on grain surface</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Maximum angle at which grain pile remains stable without sliding</div></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">12.</span><span class="q-text">The coefficient of friction is defined as the ratio of:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Shear stress to normal stress</div><div class="opt">b) Normal force to gravitational force</div>
+        <div class="opt">c) Shear force to normal force</div><div class="opt">d) Bulk density to true density</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Shear force to normal force</div></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">13.</span><span class="q-text">Terminal velocity of a grain is the velocity at which:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Grain starts to germinate</div><div class="opt">b) Drag force equals the weight of the grain in air stream</div>
+        <div class="opt">c) Grain absorbs maximum moisture</div><div class="opt">d) Grain fractures under load</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Drag force equals the weight of the grain in air stream</div></div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">14.</span><span class="q-text">Thermal conductivity of cereal grains is generally:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Very high (comparable to metals)</div><div class="opt">b) Moderate (similar to wood)</div>
+        <div class="opt">c) Low (poor heat conductor)</div><div class="opt">d) Negligible</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Low (poor heat conductor)</div></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">15.</span><span class="q-text">Rheology of food materials primarily deals with:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Chemical composition</div><div class="opt">b) Flow and deformation behaviour under applied stress</div>
+        <div class="opt">c) Optical properties</div><div class="opt">d) Electrical conductance</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Flow and deformation behaviour under applied stress</div></div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">16.</span><span class="q-text">Equilibrium Moisture Content (EMC) of a grain is the moisture content at which:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Grain begins to sprout</div><div class="opt">b) Grain neither gains nor loses moisture to surrounding air</div>
+        <div class="opt">c) Maximum drying rate occurs</div><div class="opt">d) Grain reaches critical moisture for milling</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Grain neither gains nor loses moisture to surrounding air</div></div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">17.</span><span class="q-text">In a drying curve, the "constant rate period" occurs when:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Free surface moisture is evaporating</div><div class="opt">b) Bound moisture is being removed</div>
+        <div class="opt">c) Grain temperature equals ambient temperature</div><div class="opt">d) Drying rate approaches zero</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">a) Free surface moisture is evaporating</div></div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">18.</span><span class="q-text">A fluidized bed dryer maintains grain particles in suspension by:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Mechanical vibration</div><div class="opt">b) Upward air flow velocity sufficient to overcome particle weight</div>
+        <div class="opt">c) Rotating drum action</div><div class="opt">d) Vacuum pressure</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Upward air flow velocity sufficient to overcome particle weight</div></div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">19.</span><span class="q-text">A recirculatory dryer is most suitable for:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Drying thin layers of fruits</div><div class="opt">b) Continuous drying of large quantities of grain with uniform moisture removal</div>
+        <div class="opt">c) Freeze-drying of vegetables</div><div class="opt">d) Osmotic dehydration of pulses</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Continuous drying of large quantities of grain with uniform moisture removal</div></div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">20.</span><span class="q-text">In a deep bed dryer, the drying front moves:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Downward from top</div><div class="opt">b) Upward from the air inlet at the bottom</div>
+        <div class="opt">c) Outward from centre</div><div class="opt">d) Uniformly throughout simultaneously</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Upward from the air inlet at the bottom</div></div>
+    </div>
+
+    <!-- Q21 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">21.</span><span class="q-text">Which type of conveyor is BEST suited for handling granular material on a long horizontal run?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Pneumatic conveyor</div><div class="opt">b) Belt conveyor</div>
+        <div class="opt">c) Bucket elevator</div><div class="opt">d) Screw conveyor</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Belt conveyor</div></div>
+    </div>
+
+    <!-- Q22 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">22.</span><span class="q-text">A bucket elevator is primarily used for:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Horizontal transport of liquid slurries</div><div class="opt">b) Vertical elevation of bulk materials</div>
+        <div class="opt">c) Sorting grain by size</div><div class="opt">d) Weighing grain continuously</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Vertical elevation of bulk materials</div></div>
+    </div>
+
+    <!-- Q23 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">23.</span><span class="q-text">The main advantage of a pneumatic conveyor over a mechanical conveyor is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Lower energy consumption</div><div class="opt">b) Ability to convey material over complex routes without mechanical moving parts in the duct</div>
+        <div class="opt">c) Higher capacity for large-sized products</div><div class="opt">d) Simpler maintenance</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Ability to convey material over complex routes without mechanical moving parts in the duct</div></div>
+    </div>
+
+    <!-- Q24 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">24.</span><span class="q-text">The bulk density of wheat grain is approximately:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) 200–300 kg/m³</div><div class="opt">b) 400–500 kg/m³</div>
+        <div class="opt">c) 750–850 kg/m³</div><div class="opt">d) 1100–1200 kg/m³</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) 750–850 kg/m³</div></div>
+    </div>
+
+    <!-- Q25 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">25.</span><span class="q-text">Dehydration differs from simple drying in that dehydration:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Removes only surface moisture</div><div class="opt">b) Reduces moisture to very low levels (typically &lt;5%) for long-term preservation</div>
+        <div class="opt">c) Uses solar energy exclusively</div><div class="opt">d) Does not change the chemical composition</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Reduces moisture to very low levels (typically &lt;5%) for long-term preservation</div></div>
+    </div>
+
+    <!-- Q26 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">26.</span><span class="q-text">Net Present Value (NPV) in greenhouse economic analysis represents:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Total revenue minus total cost in current year</div><div class="opt">b) Present value of all future cash flows minus initial investment</div>
+        <div class="opt">c) Annual depreciation of greenhouse structure</div><div class="opt">d) Cost of materials per unit area</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Present value of all future cash flows minus initial investment</div></div>
+    </div>
+
+    <!-- Q27 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">27.</span><span class="q-text">In a screw conveyor, material is moved by:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Gravity along inclined surface</div><div class="opt">b) Rotation of a helical screw within a trough</div>
+        <div class="opt">c) Air pressure difference</div><div class="opt">d) Vibrating motion of trough</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Rotation of a helical screw within a trough</div></div>
+    </div>
+
+    <!-- Q28 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">28.</span><span class="q-text">The wet-basis moisture content formula is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) (Water mass / Dry matter mass) × 100</div><div class="opt">b) (Water mass / Total mass) × 100</div>
+        <div class="opt">c) (Dry mass / Total mass) × 100</div><div class="opt">d) (Total mass / Water mass) × 100</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) (Water mass / Total mass) × 100</div></div>
+    </div>
+
+    <!-- Q29 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">29.</span><span class="q-text">A solar dryer, compared to open sun drying, provides:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Lower drying temperatures</div><div class="opt">b) Higher temperatures and protection from rain, dust and insects</div>
+        <div class="opt">c) Longer drying time</div><div class="opt">d) No significant difference</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Higher temperatures and protection from rain, dust and insects</div></div>
+    </div>
+
+    <!-- Q30 -->
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">30.</span><span class="q-text">The "critical moisture content" in drying theory is the moisture level at which:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Drying cannot proceed further</div><div class="opt">b) Transition from constant rate to falling rate period occurs</div>
+        <div class="opt">c) Grain becomes safe for storage</div><div class="opt">d) Surface moisture equals internal moisture</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Transition from constant rate to falling rate period occurs</div></div>
+    </div>
+
+  </div><!-- end mcq-list A -->
+
+  <!-- SECTION 2 -->
+  <div class="section-divider"><span>Section II — Long Answer Questions (10 Marks Each)</span></div>
+  <div class="lq-list" id="lq-A">
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L1.</span>
+        <span class="lq-text">Explain the basic principles of greenhouse design. Discuss the design criteria that must be considered for both cooling and heating purposes. Include the role of covering materials.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Basic Principles of Greenhouse Design:</strong> A greenhouse must optimise the interception and retention of solar radiation while providing structural stability, adequate ventilation, and ease of operation.</p>
+          <ul>
+            <li><strong>Structural integrity:</strong> The frame (Quonset, A-frame, Venlo, multi-span) must withstand wind, snow, and crop loads. Galvanised steel is preferred for durability.</li>
+            <li><strong>Covering material selection:</strong> Glass offers ~90% light transmission and longevity; polyethylene film is cheap but short-lived; polycarbonate provides good insulation (twin-wall or triple-wall); fibreglass transmits UV but yellows over time.</li>
+            <li><strong>Orientation:</strong> Single-span greenhouses are oriented E–W to maximise winter sun interception; multi-span structures prefer N–S for uniform light distribution.</li>
+          </ul>
+          <p><strong>Design Criteria for Cooling:</strong></p>
+          <ul>
+            <li><strong>Ventilation:</strong> Natural ventilation (ridge vents + sidewall vents) exploits the stack effect. Mechanical ventilation uses exhaust fans. Ventilation area should be ≥15–20% of floor area.</li>
+            <li><strong>Pad-and-Fan system:</strong> Cellulose pads (at one end) wetted with water; exhaust fans at the opposite end pull air through them. Evaporation lowers temperature by 5–10°C. Efficiency depends on outside RH.</li>
+            <li><strong>Shading:</strong> External shade nets or whitewash on glazing reduce radiation load by 30–50%.</li>
+            <li><strong>Fog/mist cooling:</strong> High-pressure nozzles create fine droplets that evaporate in the air without wetting plants.</li>
+          </ul>
+          <p><strong>Design Criteria for Heating:</strong></p>
+          <ul>
+            <li><strong>Heat load calculation:</strong> Q = U × A × ΔT, where U = overall heat transfer coefficient, A = surface area, ΔT = indoor-outdoor temperature difference.</li>
+            <li><strong>Heating systems:</strong> Hot-water pipe systems (most uniform), forced-air heaters (fastest response), radiant heaters (efficient for spot heating), steam systems (for large facilities).</li>
+            <li><strong>Insulation:</strong> Double-layer PE inflation, polycarbonate twin-wall, or thermal screens (energy curtains) reduce heat loss by 30–50%.</li>
+            <li><strong>Passive solar design:</strong> North wall painted black or dark for heat absorption; thermal mass (water tanks, rock beds) stores daytime heat and releases it at night.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> An integrated design approach balancing structural strength, light optimisation, and thermal management is essential for year-round productive greenhouse operation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L2.</span>
+        <span class="lq-text">Describe the engineering (physical, aero-dynamic, and frictional) properties of cereal grains and explain how they are applied in the design of post-harvest equipment.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Physical Properties:</strong></p>
+          <ul>
+            <li><strong>Size and shape:</strong> Length, width, thickness, sphericity, surface area. Used in screen design (sieve openings) and storage bin capacity calculations.</li>
+            <li><strong>Bulk density:</strong> Mass per unit volume of bulk grain. Wheat ≈ 750–800 kg/m³. Determines bin sizing, conveyor belt load, and structural requirements of storage structures.</li>
+            <li><strong>True/Particle density:</strong> Higher than bulk density; ratio gives porosity. Porosity affects airflow resistance in dryers and aeration systems.</li>
+            <li><strong>Thousand Grain Weight (TGW):</strong> Used in sizing seed drills, packaging lines, and batch weighers.</li>
+          </ul>
+          <p><strong>Frictional Properties:</strong></p>
+          <ul>
+            <li><strong>Coefficient of static friction (μ):</strong> Resistance to initial motion on a surface. Varies with grain type and surface material (steel, wood, rubber). Used in designing conveyor belt inclinations — belt must not exceed the angle at which grain slides back (typically 15–20° for wheat on rubber).</li>
+            <li><strong>Angle of repose:</strong> The steepest angle of a pile that remains stable. Ranges from 20°–40° for most grains. Critical for hopper design, bin discharge cone angles, and pile storage.</li>
+            <li><strong>Internal friction angle:</strong> Resistance to flow within the grain mass. Used in lateral pressure calculations for silo wall design (Janssen's equation).</li>
+          </ul>
+          <p><strong>Aerodynamic Properties:</strong></p>
+          <ul>
+            <li><strong>Terminal velocity:</strong> Velocity at which aerodynamic drag equals grain weight. Wheat ≈ 8–11 m/s. Used to design aspirators and pneumatic cleaners to separate lighter impurities (chaff, dust) that float at lower velocities.</li>
+            <li><strong>Drag coefficient (Cd):</strong> Related to grain shape and Reynolds number. Needed for pneumatic conveying pipeline design — air velocity must exceed terminal velocity but be economically low.</li>
+            <li><strong>Aerodynamic resistance of grain bed:</strong> Ergun equation describes pressure drop across a grain bed as a function of airflow rate. Essential for designing centrifugal fans in drying and aeration systems.</li>
+          </ul>
+          <p><strong>Application Summary Table:</strong></p>
+          <ul>
+            <li>Bulk density → bin/silo capacity, conveyor load</li>
+            <li>Angle of repose → hopper slope, discharge cone design</li>
+            <li>Friction coefficient → belt inclination, screw conveyor trough lining</li>
+            <li>Terminal velocity → pneumatic separator air speed, aspirator design</li>
+            <li>Aerodynamic resistance → fan power requirement in dryers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L3.</span>
+        <span class="lq-text">With the help of a neat description, explain the working principle of a deep bed dryer and a recirculatory dryer. Compare their advantages and limitations.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Deep Bed Dryer – Working Principle:</strong></p>
+          <ul>
+            <li>Grain is loaded in a bin to a depth of 1–2 m (deep bed). Heated or ambient air is forced upward through perforated floor by a centrifugal fan.</li>
+            <li>A "drying zone" or "drying front" forms at the bottom (at air inlet) and progressively moves upward through the grain mass.</li>
+            <li>Grain at the bottom is first dried to equilibrium; top grain remains wet until the drying front reaches it.</li>
+            <li>This creates a <em>non-uniform moisture gradient</em>; over-drying at the bottom and under-drying at the top unless the process is carefully timed or grain is turned.</li>
+            <li>Airflow rate: 0.06–0.3 m³/min per tonne of grain for ambient air drying; 0.3–1.0 m³/min with heated air.</li>
+          </ul>
+          <p><strong>Recirculatory Dryer – Working Principle:</strong></p>
+          <ul>
+            <li>Also called a continuous-flow or batch-recirculating dryer. Grain moves continuously through a heated drying column via a bucket elevator and is returned to the top of the dryer, repeating multiple passes.</li>
+            <li>Each pass removes a small amount of moisture; uniform exposure to hot air gives <em>uniform moisture distribution</em>.</li>
+            <li>A typical commercial recirculatory dryer (e.g., LSU or USDA type) has drying and tempering sections alternating. After each heating pass, grain is held in a tempering section where internal moisture migrates to the surface, making subsequent drying more efficient.</li>
+            <li>Discharge moisture content is controlled by varying recirculation rate or air temperature.</li>
+          </ul>
+          <p><strong>Comparison:</strong></p>
+          <ul>
+            <li><strong>Moisture uniformity:</strong> Deep bed — non-uniform; Recirculatory — uniform.</li>
+            <li><strong>Capacity:</strong> Deep bed — small to medium batches; Recirculatory — large continuous operations.</li>
+            <li><strong>Energy efficiency:</strong> Deep bed (ambient air) — low energy use but slow; Recirculatory — more energy per tonne but faster.</li>
+            <li><strong>Grain damage:</strong> Deep bed — low (gentle air); Recirculatory — moderate mechanical damage from repeated elevator handling possible.</li>
+            <li><strong>Cost:</strong> Deep bed — low capital cost; Recirculatory — high capital cost, better for commercial grain processing plants.</li>
+            <li><strong>Control:</strong> Deep bed — simple on/off; Recirculatory — automated with sensors for precise moisture control.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L4.</span>
+        <span class="lq-text">Discuss the types of conveyors used in agricultural post-harvest handling. Explain the factors considered in selection of a conveyor for a specific application.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Types of Conveyors:</strong></p>
+          <ul>
+            <li><strong>Belt Conveyor:</strong> Endless rubber/fabric belt running over idler rollers. Used for long horizontal or inclined transport. Ideal for grain, fruits, vegetables. Inclination limited to ~18° for grain. Gentle on product.</li>
+            <li><strong>Screw Conveyor (Auger):</strong> Helical screw rotates inside a trough. Compact, enclosed, suitable for horizontal/slightly inclined flow. Commonly used for grain, flour, seeds. Can handle sticky materials. Relatively low speed (50–150 rpm). High friction causes some grain damage at high speeds.</li>
+            <li><strong>Drag/Chain Conveyor (En-masse):</strong> Flights or paddles dragged through a casing. Used for grains in food processing plants. Can run horizontally and vertically in the same unit.</li>
+            <li><strong>Pneumatic Conveyor:</strong> Air-stream carries material through pipes. Two types — dilute phase (high velocity, low concentration) and dense phase (low velocity, high concentration). Flexible routing; suited for flour, powders, grains. Higher energy cost; may cause grain damage if velocity too high.</li>
+            <li><strong>Vibrating/Oscillating Conveyor:</strong> Trough vibrated by eccentric mechanism. Material conveyed by micro-hops. Used for delicate products (shelled corn, seeds). Gentle; can be used for cleaning/sizing simultaneously.</li>
+            <li><strong>Roller Conveyor:</strong> Free-rolling or driven rollers. Used for packaged products (crates, boxes). Not suitable for loose bulk grain.</li>
+          </ul>
+          <p><strong>Factors in Conveyor Selection:</strong></p>
+          <ul>
+            <li><strong>Material properties:</strong> Bulk density, angle of repose, moisture content, particle size, abrasiveness, fragility. Fragile grains need gentle conveyors (belt, vibrating); abrasive materials need wear-resistant troughs.</li>
+            <li><strong>Capacity required:</strong> Tonnes per hour determines conveyor width/diameter and speed.</li>
+            <li><strong>Distance and path:</strong> Horizontal, vertical, or combination. Pneumatic suits complex multi-directional routes; belt suits long straight horizontal runs; bucket elevator suits pure vertical lift.</li>
+            <li><strong>Inclination angle:</strong> Material slip-back limits belt angle; screw conveyors lose efficiency above 15° inclination.</li>
+            <li><strong>Hygiene and contamination control:</strong> Enclosed conveyors (screw, pneumatic) preferred for food-grade applications.</li>
+            <li><strong>Energy consumption:</strong> Pneumatic — highest; belt — moderate; screw — moderate; gravity — lowest.</li>
+            <li><strong>Capital and maintenance cost:</strong> Belt and screw — low initial cost; pneumatic — high; all require regular maintenance of belts, bearings, and seals.</li>
+            <li><strong>Available space:</strong> Screw and pneumatic are compact; belt conveyors need more floor space.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L5.</span>
+        <span class="lq-text">Explain passive solar applications in greenhouses. Describe any THREE specific passive solar techniques with their design features and benefits.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Introduction to Passive Solar in Greenhouses:</strong> Passive solar design uses the greenhouse structure itself — its orientation, materials, and layout — to capture, store, and distribute solar energy without mechanical systems. This reduces heating costs and improves year-round viability in cold climates.</p>
+          <p><strong>Technique 1 — Thermal Mass Storage (Water Tanks / Rock Beds):</strong></p>
+          <ul>
+            <li>Dark-painted water-filled drums, barrels, or rock beds placed inside the greenhouse act as thermal mass.</li>
+            <li>During daytime, these materials absorb solar radiation and heat up (high specific heat capacity of water ≈ 4186 J/kg·K).</li>
+            <li>At night, stored heat is released by radiation and convection, maintaining minimum temperatures.</li>
+            <li>Benefits: Low cost, no moving parts, reduces night heating energy requirement by 20–40%.</li>
+          </ul>
+          <p><strong>Technique 2 — Trombe Wall:</strong></p>
+          <ul>
+            <li>A thick (20–40 cm) masonry or concrete wall painted black on its south-facing (sun-facing) side, placed behind the glazing with an air gap of 2–5 cm.</li>
+            <li>Solar radiation heats the wall surface; air in the gap becomes buoyant and rises through vents at the top, circulating warm air into the greenhouse. Cooler air enters through bottom vents.</li>
+            <li>At night, the warm wall continues to radiate heat inward; vents can be closed to prevent reverse convection (back-draft).</li>
+            <li>Benefits: Stable heating; no energy cost; particularly effective in semi-arid and cold-arid climates.</li>
+          </ul>
+          <p><strong>Technique 3 — Earth Tubes / Ground-Coupled Heat Exchange:</strong></p>
+          <ul>
+            <li>Buried PVC or concrete pipes (1–2 m depth) draw outdoor air through the soil, which remains at a stable temperature (~15–20°C year-round).</li>
+            <li>In winter, cool incoming air is pre-heated by the warm soil before entering the greenhouse; in summer, hot air is pre-cooled.</li>
+            <li>Pipe diameter: 15–30 cm; length: 15–60 m; air flow rate: 200–500 m³/h.</li>
+            <li>Benefits: Serves both heating and cooling; reduces HVAC load by 30–60% depending on climate.</li>
+          </ul>
+          <p><strong>Additional passive techniques (brief mention):</strong></p>
+          <ul>
+            <li>Double-layer PE film with inflation (air gap insulation) reduces heat loss by ~30%.</li>
+            <li>Movable insulation curtains / thermal screens deployed at night reduce heat loss by 40–50%.</li>
+            <li>White or reflective north wall interior coating redirects solar energy back to crop canopy.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Passive solar techniques are integral to sustainable greenhouse design. Combined with good orientation and insulation, they can halve the energy cost of greenhouse heating in temperate climates.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end lq-list A -->
+</div><!-- end set-A -->
+
+
+<!-- ══════════════════ SET B ══════════════════ -->
+<div id="set-B" class="set-panel set-B">
+  <div class="set-header">
+    <div class="set-badge">B</div>
+    <div class="set-meta">
+      <h2>Set B — Standard</h2>
+      <p>30 MCQs (1 mark each) &nbsp;|&nbsp; 5 Long Questions (10 marks each)<br>
+         Time: 3 Hours &nbsp;|&nbsp; Max Marks: 80</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-show" onclick="showAll('B')">Show All Answers</button>
+    <button class="btn btn-hide" onclick="hideAll('B')">Hide All Answers</button>
+  </div>
+
+  <div class="section-divider"><span>Section I — Multiple Choice Questions</span></div>
+  <div class="mcq-list" id="mcq-B">
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">01.</span><span class="q-text">Which gas is MOST important for plant growth inside a greenhouse that growers sometimes supplement artificially?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Nitrogen (N₂)</div><div class="opt">b) Carbon dioxide (CO₂)</div>
+        <div class="opt">c) Hydrogen (H₂)</div><div class="opt">d) Argon (Ar)</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Carbon dioxide (CO₂)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">02.</span><span class="q-text">A gutter-connected (multi-span) greenhouse differs from a free-standing greenhouse primarily in:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Covering material used</div><div class="opt">b) Multiple spans share common gutters/sidewalls, reducing surface-area-to-volume ratio</div>
+        <div class="opt">c) The absence of a heating system</div><div class="opt">d) Use of soil beds instead of raised benches</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Multiple spans share common gutters/sidewalls, reducing surface-area-to-volume ratio</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">03.</span><span class="q-text">Photoperiodism in greenhouse crops refers to a plant's response to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Temperature fluctuations</div><div class="opt">b) Relative duration of light and dark periods</div>
+        <div class="opt">c) CO₂ concentration</div><div class="opt">d) Irrigation frequency</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Relative duration of light and dark periods</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">04.</span><span class="q-text">Which factor is LEAST important when selecting a greenhouse site?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Proximity to market</div><div class="opt">b) Soil texture of surrounding farmland</div>
+        <div class="opt">c) Availability of water supply</div><div class="opt">d) Access to electricity and roads</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Soil texture of surrounding farmland (least critical as greenhouse crops are often soilless)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">05.</span><span class="q-text">Galvanised steel is preferred for greenhouse framing because it:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Is lighter than aluminium</div><div class="opt">b) Resists corrosion in humid conditions</div>
+        <div class="opt">c) Transmits light better than aluminium</div><div class="opt">d) Is biodegradable</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Resists corrosion in humid conditions</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">06.</span><span class="q-text">The "stack effect" used in natural greenhouse ventilation relies on:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Wind pressure difference across the structure</div><div class="opt">b) Buoyancy — warm air rises and exits through ridge vents, drawing cool air through side vents</div>
+        <div class="opt">c) Mechanically induced pressure difference</div><div class="opt">d) Temperature sensors controlling motorised vents</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Buoyancy — warm air rises and exits through ridge vents, drawing cool air through side vents</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">07.</span><span class="q-text">NFT (Nutrient Film Technique) is a type of:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Subsurface drip irrigation</div><div class="opt">b) Hydroponic system using a thin film of nutrient solution over plant roots</div>
+        <div class="opt">c) Flood and drain irrigation</div><div class="opt">d) Sprinkler micro-jet system</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Hydroponic system using a thin film of nutrient solution over plant roots</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">08.</span><span class="q-text">Emitter uniformity in drip irrigation is expressed as the:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Ratio of maximum to minimum emitter flow rate</div><div class="opt">b) Distribution Uniformity (DU) coefficient comparing lowest-quarter average to overall average discharge</div>
+        <div class="opt">c) Soil moisture tension at field capacity</div><div class="opt">d) Number of drippers per metre of lateral</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Distribution Uniformity (DU) coefficient comparing lowest-quarter average to overall average discharge</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">09.</span><span class="q-text">In passive solar greenhouse design, the south-facing glazed wall should ideally have an inclination equal to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) 90° (vertical)</div><div class="opt">b) Latitude + 10° to 15° from vertical</div>
+        <div class="opt">c) 45° from horizontal</div><div class="opt">d) 0° (horizontal)</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Latitude + 10° to 15° from vertical (optimises winter sun angle incidence)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">10.</span><span class="q-text">Internal Rate of Return (IRR) in greenhouse investment is the discount rate at which:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Profit is maximised</div><div class="opt">b) NPV equals zero</div>
+        <div class="opt">c) Payback period is minimum</div><div class="opt">d) Break-even output is achieved</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) NPV equals zero</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">11.</span><span class="q-text">Sphericity of a grain is defined as the ratio of:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Volume to surface area</div><div class="opt">b) Diameter of sphere of same volume to the longest dimension of the grain</div>
+        <div class="opt">c) True density to bulk density</div><div class="opt">d) Width to length of grain</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Diameter of sphere of same volume to the longest dimension of the grain</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">12.</span><span class="q-text">Porosity of a grain bulk is defined as:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Ratio of void volume to total bulk volume</div><div class="opt">b) Ratio of grain volume to total bulk volume</div>
+        <div class="opt">c) Ratio of bulk density to particle density</div><div class="opt">d) Total surface area per unit mass</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">a) Ratio of void volume to total bulk volume</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">13.</span><span class="q-text">The drag coefficient of a sphere in a fluid decreases as Reynolds number:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Decreases in laminar flow</div><div class="opt">b) Increases from laminar to turbulent regime (above Re ≈ 1)</div>
+        <div class="opt">c) Remains constant throughout</div><div class="opt">d) Increases in laminar region</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Increases from laminar to turbulent regime (Cd decreases with increasing Re)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">14.</span><span class="q-text">Specific heat of cereal grains typically ranges around:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) 500–600 J/kg·K</div><div class="opt">b) 1400–1800 J/kg·K</div>
+        <div class="opt">c) 3500–4000 J/kg·K</div><div class="opt">d) 10000–12000 J/kg·K</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) 1400–1800 J/kg·K (varies with moisture content)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">15.</span><span class="q-text">A viscoelastic material exhibits properties of both:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Liquid and gas</div><div class="opt">b) Elastic solid and viscous fluid</div>
+        <div class="opt">c) Magnetic and electric fields</div><div class="opt">d) Crystalline and amorphous structures</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Elastic solid and viscous fluid</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">16.</span><span class="q-text">The dry-basis moisture content formula is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) (Water mass / Total wet mass) × 100</div><div class="opt">b) (Water mass / Dry matter mass) × 100</div>
+        <div class="opt">c) (Dry mass / Total mass) × 100</div><div class="opt">d) (Total mass / Dry mass) × 100</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) (Water mass / Dry matter mass) × 100</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">17.</span><span class="q-text">The Henderson equation is used to calculate:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Drying rate of grain in a fluidized bed</div><div class="opt">b) Equilibrium moisture content as a function of temperature and relative humidity</div>
+        <div class="opt">c) Bulk density from particle density</div><div class="opt">d) Fan power requirement for grain drying</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Equilibrium moisture content as a function of temperature and relative humidity</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">18.</span><span class="q-text">A tray dryer is MOST suitable for:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Large-scale continuous grain drying</div><div class="opt">b) Small batch drying of spices, herbs, and high-value products</div>
+        <div class="opt">c) Drying paddy in open fields</div><div class="opt">d) Continuous flour drying</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Small batch drying of spices, herbs, and high-value products</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">19.</span><span class="q-text">In a flat bed dryer, air is blown:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) From the top downward through grain</div><div class="opt">b) Horizontally across grain</div>
+        <div class="opt">c) Upward through a shallow (15–30 cm) layer of grain on a perforated floor</div>
+        <div class="opt">d) Recirculated in a closed loop with dehumidification</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Upward through a shallow (15–30 cm) layer of grain on a perforated floor</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">20.</span><span class="q-text">Safe moisture content for long-term storage of paddy rice is approximately:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) 20–22% (wb)</div><div class="opt">b) 14% (wb)</div>
+        <div class="opt">c) 8% (wb)</div><div class="opt">d) 25% (wb)</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) 14% (wb)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">21.</span><span class="q-text">Which of the following elevators is used to lift fragile grain gently over short vertical heights?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Centrifugal-discharge bucket elevator</div><div class="opt">b) Continuous-bucket (positive-discharge) elevator</div>
+        <div class="opt">c) Pneumatic vertical conveyor</div><div class="opt">d) Inclined belt conveyor</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Continuous-bucket (positive-discharge) elevator (low speed, gentle handling)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">22.</span><span class="q-text">The capacity of a screw conveyor is PRIMARILY determined by:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Screw diameter, pitch, and rotational speed</div><div class="opt">b) Material colour and texture</div>
+        <div class="opt">c) Fan pressure in pneumatic system</div><div class="opt">d) Belt tensile strength</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">a) Screw diameter, pitch, and rotational speed</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">23.</span><span class="q-text">In dense-phase pneumatic conveying, material moves as:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Individual particles suspended in fast air stream</div><div class="opt">b) Slugs or plugs at lower air velocity</div>
+        <div class="opt">c) A liquid slurry mixed with air</div><div class="opt">d) Free-falling particles in vacuum</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Slugs or plugs at lower air velocity</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">24.</span><span class="q-text">The 1000-grain weight is a physical property used to characterise:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Grain colour</div><div class="opt">b) Grain size and mass uniformity, important for seeding rate and packaging</div>
+        <div class="opt">c) Thermal conductivity of grain</div><div class="opt">d) Moisture absorption rate</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Grain size and mass uniformity, important for seeding rate and packaging</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">25.</span><span class="q-text">Which of the following describes the "falling rate period" of drying?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Period where evaporation rate is constant as free water covers the surface</div>
+        <div class="opt">b) Period where drying rate decreases as internal moisture diffusion becomes the limiting step</div>
+        <div class="opt">c) Period where grain temperature falls due to evaporative cooling</div>
+        <div class="opt">d) Period corresponding to over-drying</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Period where drying rate decreases as internal moisture diffusion becomes the limiting step</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">26.</span><span class="q-text">Drip irrigation conserves water compared to flood irrigation primarily because it:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Waters the whole field at once</div><div class="opt">b) Minimises evaporation and deep percolation losses by delivering water directly to root zone</div>
+        <div class="opt">c) Adds fertilisers automatically</div><div class="opt">d) Works on gravity without a pump</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Minimises evaporation and deep percolation losses by delivering water directly to root zone</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">27.</span><span class="q-text">Which component of a greenhouse heating system distributes heat MOST uniformly at the crop level?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Overhead unit heaters</div><div class="opt">b) Under-bench hot water pipe systems</div>
+        <div class="opt">c) Infrared radiant heaters at ridge level</div><div class="opt">d) Perimeter wall-mounted radiators only</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Under-bench hot water pipe systems</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">28.</span><span class="q-text">Young's modulus in the context of biological materials describes:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Resistance to flow</div><div class="opt">b) Ratio of stress to strain in the elastic region (stiffness)</div>
+        <div class="opt">c) Thermal expansion coefficient</div><div class="opt">d) Electrical conductance per unit volume</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Ratio of stress to strain in the elastic region (stiffness)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">29.</span><span class="q-text">Aeration of stored grain aims to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Increase grain temperature for better milling</div><div class="opt">b) Maintain uniform low temperature and prevent hot spots that encourage mould and insect activity</div>
+        <div class="opt">c) Add moisture back to over-dried grain</div><div class="opt">d) Remove impurities from grain</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Maintain uniform low temperature and prevent hot spots that encourage mould and insect activity</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">30.</span><span class="q-text">The payback period for a greenhouse investment is calculated as:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Total investment divided by annual net profit (or cash inflow)</div><div class="opt">b) Total investment multiplied by discount rate</div>
+        <div class="opt">c) Annual revenue minus annual costs</div><div class="opt">d) NPV divided by IRR</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">a) Total investment divided by annual net profit (or cash inflow)</div></div>
+    </div>
+
+  </div><!-- end mcq-B -->
+
+  <div class="section-divider"><span>Section II — Long Answer Questions (10 Marks Each)</span></div>
+  <div class="lq-list" id="lq-B">
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L1.</span>
+        <span class="lq-text">Write a comprehensive note on the importance of greenhouse technology in modern agriculture. Discuss how different greenhouse types are suited to different climates and production systems.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Importance of Greenhouse Technology:</strong></p>
+          <ul>
+            <li><strong>Year-round production:</strong> Overcomes seasonal limitations; enables vegetable and flower production in winter or desert conditions.</li>
+            <li><strong>Climate control:</strong> Precise regulation of temperature, humidity, CO₂, and light allows optimum growing conditions independent of weather.</li>
+            <li><strong>Water use efficiency:</strong> Greenhouse crops use 5–10× less water than open-field crops due to elimination of wind-driven evaporation and runoff; drip or NFT systems further reduce use.</li>
+            <li><strong>Pest and disease management:</strong> Physical barrier reduces pesticide use; biosecurity protocols prevent introduction of pests.</li>
+            <li><strong>High yields and quality:</strong> Controlled conditions accelerate growth; produce free of weather blemishes commands premium market price.</li>
+            <li><strong>Export and food security:</strong> Off-season and exotic crop production supports exports; supports food sovereignty in harsh climates.</li>
+            <li><strong>Employment and economic development:</strong> Labour-intensive; generates skilled employment in horticulture, engineering, and management.</li>
+          </ul>
+          <p><strong>Greenhouse Types and Suitability:</strong></p>
+          <ul>
+            <li><strong>Glass greenhouses (Venlo type):</strong> High-tech, heavy investment. Suited to temperate climates (Netherlands, Belgium, Canada) for tomato, cucumber, pepper. Maximum light transmission; durable (20–30 years); fully automated.</li>
+            <li><strong>Polyethylene (PE) film greenhouses:</strong> Low-cost, rapid construction. Suited to tropical and subtropical regions (India, China, Mexico). Single or double layer; 2–4 year lifespan. Used for seasonal vegetable production.</li>
+            <li><strong>Polycarbonate greenhouses:</strong> Good insulation (twin or triple-wall). Suitable for cold climates with high heating costs. Balance between light transmission and heat retention.</li>
+            <li><strong>Shade net houses:</strong> Not true greenhouses but widely used in tropical/hot areas. Reduce light and temperature for shade-loving crops. Very low cost.</li>
+            <li><strong>Quonset (Gothic arch) greenhouses:</strong> Curved profile sheds snow load; suitable for snowy regions. Used for nurseries and floriculture.</li>
+            <li><strong>Multi-span greenhouses:</strong> Efficient land use; lower heat loss per unit area due to reduced surface-to-volume ratio. Preferred for large commercial operations.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Greenhouse technology is a cornerstone of sustainable intensification in agriculture, offering precision control to produce more food per unit land and water while reducing environmental impact.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L2.</span>
+        <span class="lq-text">Explain the thermal and mechanical properties of oilseeds and pulses. How do these properties influence the design of processing and handling equipment?</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Thermal Properties of Oilseeds and Pulses:</strong></p>
+          <ul>
+            <li><strong>Specific heat (Cp):</strong> Oilseeds (soybean, groundnut) typically 1600–2000 J/kg·K. Increases with moisture content. Higher oil content tends to reduce Cp compared to high-starch cereals. Used in heat load calculations for dryers and roasters.</li>
+            <li><strong>Thermal conductivity (k):</strong> Generally low (0.05–0.20 W/m·K) due to porous structure. Means slow heat penetration into grain mass — dryer design must use shallow beds or agitation to ensure uniform heating.</li>
+            <li><strong>Thermal diffusivity (α = k/ρCp):</strong> Low values indicate slow temperature equalisation. Important in designing pasteurisation and roasting processes for peanuts — insufficient diffusivity means interior may remain raw even when surface is browned.</li>
+            <li><strong>Latent heat of vaporisation:</strong> Energy needed to remove water from grain during drying. Approximately 2260 kJ/kg of water. Used to calculate dryer energy balance.</li>
+          </ul>
+          <p><strong>Mechanical Properties of Oilseeds and Pulses:</strong></p>
+          <ul>
+            <li><strong>Hardness / Rupture force:</strong> The force required to crack a single grain. Measured by compression test on universal testing machine (UTM). Soybeans rupture at 50–150 N; chickpeas at 100–200 N. Determines the gap setting and roll pressure in dal mills, oil expellers, and cracking machines.</li>
+            <li><strong>Young's modulus (E):</strong> Ratio of compressive stress to strain in elastic zone. Reflects stiffness. Used in designing hopper walls, pressure calculation in storage bins (silos).</li>
+            <li><strong>Elasticity vs. plasticity:</strong> Grains at low moisture are brittle (fracture before plastic deformation); at high moisture they are more plastic (deform without cracking). Affects the optimal moisture range for milling and cracking operations.</li>
+            <li><strong>Poisson's ratio:</strong> Ratio of lateral strain to axial strain. Used in stress analysis of storage structures under grain pressure.</li>
+          </ul>
+          <p><strong>Design Applications:</strong></p>
+          <ul>
+            <li>Low thermal conductivity → shallow bed dryers or agitated dryers needed for pulses.</li>
+            <li>Rupture force data → optimum roll gap in pulse dehulling machines to split without powdering.</li>
+            <li>Specific heat → energy requirement for solar roasters / food processing plants.</li>
+            <li>Mechanical brittleness at low moisture → moisture conditioning before milling to reduce breakage.</li>
+            <li>High oil content in oilseeds → low ignition point; temperature control critical in expellers to prevent spontaneous oxidation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L3.</span>
+        <span class="lq-text">Discuss the theory of drying. Explain the drying curve and drying rate curve with reference to the constant rate and falling rate periods. What is the significance of critical moisture content?</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Introduction:</strong> Drying is the simultaneous transfer of heat to the material and mass transfer of moisture from the material to the drying air. Understanding the drying theory allows engineers to design equipment that achieves safe moisture content efficiently.</p>
+          <p><strong>Drying Curve (Moisture Content vs. Time):</strong></p>
+          <ul>
+            <li>When grain is placed in a dryer, initial moisture content (MCi) is high. Over time, MC decreases.</li>
+            <li>Three zones are observed: (I) initial adjustment period (very short), (II) constant rate period, and (III) falling rate period.</li>
+            <li>The curve asymptotically approaches the Equilibrium Moisture Content (EMC), at which the grain is in equilibrium with surrounding air — no further drying occurs beyond this point under the same conditions.</li>
+          </ul>
+          <p><strong>Drying Rate Curve (Drying Rate vs. Moisture Content):</strong></p>
+          <ul>
+            <li><strong>Constant Rate Period (A→B):</strong> The rate of drying (kg water removed per kg dry matter per hour) remains constant. This occurs while free water covers the grain surface. The rate is determined by external conditions: air temperature, velocity, relative humidity, and exposed surface area. The grain surface temperature equals the wet-bulb temperature of the drying air. Heat transfer to the surface exactly balances the latent heat of evaporation. This period is short for agricultural grains (which have limited free surface water) but important in drying fruits and vegetables.</li>
+            <li><strong>Critical Moisture Content (point B):</strong> The moisture level at which drying transitions from constant to falling rate period. Below this MC, the surface can no longer maintain a saturated condition because internal moisture migration becomes slower than surface evaporation. Critical MC value depends on the material, particle size, and drying air conditions. Practically, for wheat it is around 25–30% (wb).</li>
+            <li><strong>Falling Rate Period (B→C):</strong> Drying rate decreases continuously. Internal moisture must diffuse from grain interior to the surface before it can evaporate. Rate-limiting step is molecular diffusion (governed by Fick's second law of diffusion). Two sub-periods may exist: first falling rate (unsaturated surface film) and second falling rate (only hygroscopically bound water remains).</li>
+          </ul>
+          <p><strong>Mathematical Expression (Thin Layer Drying):</strong></p>
+          <ul>
+            <li>Page Model: MR = exp(-k·tⁿ), where MR = moisture ratio = (MC - MCe)/(MCi - MCe), k = drying constant, n = empirical exponent.</li>
+            <li>Newton/Lewis Model (simplified): dMC/dt = -k(MC - MCe)</li>
+          </ul>
+          <p><strong>Significance of Critical Moisture Content:</strong></p>
+          <ul>
+            <li>Determines point at which drying air temperature must often be reduced to prevent grain damage (cracking, colour change).</li>
+            <li>Marks transition from surface-controlled to diffusion-controlled drying — dryer design strategy changes.</li>
+            <li>In multi-pass dryers, the first pass aims to bring grain below critical MC quickly; subsequent passes operate at milder conditions.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Understanding the drying curve, critical MC, and EMC allows optimal dryer design — avoiding over-drying (energy waste, grain quality loss) and under-drying (storage risk due to mould).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L4.</span>
+        <span class="lq-text">Describe the working principle, components, and selection criteria of bucket elevators used in grain handling. Compare centrifugal and continuous discharge types.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Introduction:</strong> A bucket elevator is a mechanical conveyor designed for vertical or near-vertical elevation of bulk materials. It is indispensable in grain storage, milling, feed plants, and oil extraction plants.</p>
+          <p><strong>Main Components:</strong></p>
+          <ul>
+            <li><strong>Head section:</strong> Top housing containing the drive sprocket/pulley, motor, and discharge chute.</li>
+            <li><strong>Boot section:</strong> Bottom housing where grain is scooped up by buckets; contains a take-up mechanism for belt tension adjustment and a cleanout door.</li>
+            <li><strong>Casing (leg):</strong> Enclosed galvanised steel or stainless steel housing connecting head and boot; prevents dust escape and rain entry.</li>
+            <li><strong>Belt or chain:</strong> Endless belt (rubber/nylon-reinforced) or roller chain to which buckets are mounted.</li>
+            <li><strong>Buckets:</strong> Made of polyethylene, steel, or nylon. Shapes: CC (continuous centrifugal), AC (Aggressive centrifugal), Supercapacity, Continuous/positive discharge.</li>
+            <li><strong>Drive:</strong> Electric motor with V-belt or direct gearbox drive at head. Motor power: 1–20 kW depending on capacity and lift height.</li>
+          </ul>
+          <p><strong>Working Principle:</strong></p>
+          <ul>
+            <li>Grain enters the boot through a feed inlet. Rotating buckets scoop grain from the boot (digging action or in-feed loading).</li>
+            <li>Loaded buckets travel up the leg inside the enclosed casing.</li>
+            <li>At the head, grain is discharged by centrifugal force (thrown into discharge spout) or by gravity (tipped by back side of head pulley).</li>
+            <li>Empty buckets descend on the return side of the belt.</li>
+          </ul>
+          <p><strong>Centrifugal Discharge Type:</strong></p>
+          <ul>
+            <li>Operates at higher belt speeds (1–2 m/s); buckets spaced apart; grain ejected by centrifugal force as bucket rounds the head pulley.</li>
+            <li>Suitable for free-flowing, non-fragile grains (wheat, maize, sorghum) at high capacities.</li>
+            <li>Simple design, lower cost, more widely used.</li>
+          </ul>
+          <p><strong>Continuous (Positive) Discharge Type:</strong></p>
+          <ul>
+            <li>Low belt speed (0.5–1 m/s); buckets closely spaced (back-to-back). Grain from the leading bucket slides gently into the following bucket or discharge chute as it rounds the head.</li>
+            <li>Suitable for fragile materials (dried fruit, guar beans, large-seeded pulses, seeds), wet or sticky materials.</li>
+            <li>Less grain damage; but lower capacity and higher cost.</li>
+          </ul>
+          <p><strong>Selection Criteria:</strong></p>
+          <ul>
+            <li>Material fragility → continuous type for fragile; centrifugal for robust grain.</li>
+            <li>Required capacity (tonnes/hour) → determines bucket volume, belt width, speed.</li>
+            <li>Lift height → determines motor power and casing length; standard heights 5–60 m.</li>
+            <li>Material bulk density → directly affects bucket and belt design loads.</li>
+            <li>Material moisture content → wet grain more prone to clogging; wider boot needed.</li>
+            <li>Hygienic requirements → stainless steel for food-grade; inspection doors for cleaning.</li>
+            <li>Available headroom and footprint → elevator is vertical; needs minimum floor space.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L5.</span>
+        <span class="lq-text">What is economic sustainability analysis for a greenhouse project? Explain the role of cost-benefit analysis, break-even analysis, and sensitivity analysis with suitable examples.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Introduction:</strong> Economic sustainability analysis evaluates whether a greenhouse investment generates sufficient financial returns over its operational life to justify the initial and ongoing costs, under varying real-world conditions.</p>
+          <p><strong>1. Cost-Benefit Analysis (CBA):</strong></p>
+          <ul>
+            <li>All costs and benefits are quantified in monetary terms over the project lifespan (typically 10–20 years).</li>
+            <li><strong>Costs:</strong> Capital cost (structure, equipment, land), operating cost (labour, energy, water, pesticides, seeds), maintenance, and depreciation.</li>
+            <li><strong>Benefits:</strong> Crop revenue, government subsidies, water saving value, employment generated.</li>
+            <li><strong>Net Present Value (NPV):</strong> NPV = Σ [(Bt - Ct) / (1+r)ᵗ] – C₀, where Bt = benefit in year t, Ct = cost in year t, r = discount rate, C₀ = initial investment. NPV > 0 means the project is economically viable.</li>
+            <li><strong>Example:</strong> A 1000 m² greenhouse producing tomatoes yields ₹15 lakhs revenue annually; operating cost ₹8 lakhs; capital cost ₹25 lakhs. At 10% discount rate over 10 years, NPV > 0 → invest.</li>
+          </ul>
+          <p><strong>2. Break-Even Analysis:</strong></p>
+          <ul>
+            <li>Break-even point (BEP) is the output or revenue level at which total costs equal total revenue — neither profit nor loss.</li>
+            <li>BEP (in units) = Fixed Cost / (Selling price per unit – Variable cost per unit)</li>
+            <li>BEP (in revenue) = Fixed Cost / (1 – Variable cost ratio)</li>
+            <li><strong>Example:</strong> Fixed cost = ₹5 lakhs/year; variable cost = ₹20/kg tomato; selling price = ₹40/kg. BEP = 5,00,000 / (40–20) = 25,000 kg. Grower must produce at least 25,000 kg/year to break even.</li>
+            <li>This helps determine minimum required production to make the greenhouse financially viable.</li>
+          </ul>
+          <p><strong>3. Sensitivity Analysis:</strong></p>
+          <ul>
+            <li>Tests how sensitive NPV, BEP, or IRR are to changes in key assumptions (crop price, energy cost, yield, interest rate).</li>
+            <li>Performed by changing one variable at a time while holding others constant (uni-variate) or via Monte Carlo simulation (multi-variate).</li>
+            <li><strong>Example:</strong> If tomato price drops by 20%, does the project remain profitable? If energy cost rises by 30% due to fuel price hike, how does NPV change?</li>
+            <li>Identifies the most critical risk factors; guides risk mitigation strategies (diversify crops, fix energy costs, secure forward contracts).</li>
+          </ul>
+          <p><strong>Other Economic Indicators:</strong></p>
+          <ul>
+            <li><strong>Benefit-Cost Ratio (BCR):</strong> BCR = PV of benefits / PV of costs. BCR > 1 = viable.</li>
+            <li><strong>Internal Rate of Return (IRR):</strong> Discount rate at which NPV = 0. Compare to minimum acceptable return rate.</li>
+            <li><strong>Payback period:</strong> Years to recover initial investment from annual net cash flows.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> A complete economic sustainability analysis combining CBA, BEP, and sensitivity analysis provides a robust framework for greenhouse investment decisions under uncertain market and environmental conditions.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end lq-B -->
+</div><!-- end set-B -->
+
+
+<!-- ══════════════════ SET C ══════════════════ -->
+<div id="set-C" class="set-panel set-C">
+  <div class="set-header">
+    <div class="set-badge" style="background:rgba(196,106,90,.12);color:var(--accent3);border:1px solid rgba(196,106,90,.25)">C</div>
+    <div class="set-meta">
+      <h2>Set C — Easy / Beginner Level</h2>
+      <p>30 Simple MCQs (1 mark each) &nbsp;|&nbsp; 5 Easy Long Questions (10 marks each)<br>
+         Time: 3 Hours &nbsp;|&nbsp; Max Marks: 80</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-show" onclick="showAll('C')">Show All Answers</button>
+    <button class="btn btn-hide" onclick="hideAll('C')">Hide All Answers</button>
+  </div>
+
+  <div class="section-divider"><span>Section I — Simple / Conceptual MCQs</span></div>
+  <div class="mcq-list" id="mcq-C">
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">01.</span><span class="q-text">A greenhouse is basically a structure covered with __________ material to grow plants.</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Opaque metal sheets</div><div class="opt">b) Translucent or transparent glazing</div>
+        <div class="opt">c) Wooden planks</div><div class="opt">d) Mud bricks</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Translucent or transparent glazing</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">02.</span><span class="q-text">Plants grow inside a greenhouse because it is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Darker and wetter</div><div class="opt">b) Warmer and protected from harsh weather</div>
+        <div class="opt">c) Cooler than outside</div><div class="opt">d) Full of fertilisers in the air</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Warmer and protected from harsh weather</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">03.</span><span class="q-text">Which of the following is a greenhouse covering material?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Tin sheet</div><div class="opt">b) Polyethylene film</div>
+        <div class="opt">c) Cotton cloth</div><div class="opt">d) Bamboo mat</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Polyethylene film</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">04.</span><span class="q-text">What does a thermometer measure?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Humidity</div><div class="opt">b) Temperature</div>
+        <div class="opt">c) Wind speed</div><div class="opt">d) Soil pH</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Temperature</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">05.</span><span class="q-text">Drip irrigation is called "drip" because water is:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Sprayed over entire field</div><div class="opt">b) Released drop by drop at the root zone of plants</div>
+        <div class="opt">c) Flooded in channels</div><div class="opt">d) Sprinkled from aeroplanes</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Released drop by drop at the root zone of plants</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">06.</span><span class="q-text">Which energy source does a solar dryer primarily use?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Coal</div><div class="opt">b) Electricity</div>
+        <div class="opt">c) Sunlight</div><div class="opt">d) Natural gas</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Sunlight</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">07.</span><span class="q-text">Drying grain means removing __________ from it.</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Protein</div><div class="opt">b) Moisture / water</div>
+        <div class="opt">c) Starch</div><div class="opt">d) Colour</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Moisture / water</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">08.</span><span class="q-text">What is the main purpose of drying grain before storage?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) To make it heavier</div><div class="opt">b) To prevent spoilage by mould and insects</div>
+        <div class="opt">c) To improve colour</div><div class="opt">d) To increase oil content</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) To prevent spoilage by mould and insects</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">09.</span><span class="q-text">A belt conveyor moves material using:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Water flow</div><div class="opt">b) A moving rubber/fabric belt</div>
+        <div class="opt">c) Rotating blades</div><div class="opt">d) Compressed air only</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) A moving rubber/fabric belt</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">10.</span><span class="q-text">A bucket elevator is used to move grain:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Horizontally over long distances</div><div class="opt">b) Vertically upward</div>
+        <div class="opt">c) Downward into underground stores</div><div class="opt">d) Through liquid pipelines</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Vertically upward</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">11.</span><span class="q-text">Bulk density is the mass of grain per unit __________ of the grain bulk.</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Length</div><div class="opt">b) Volume</div>
+        <div class="opt">c) Surface area</div><div class="opt">d) Weight</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Volume</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">12.</span><span class="q-text">Which of the following is a cereal grain?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Groundnut</div><div class="opt">b) Wheat</div>
+        <div class="opt">c) Mustard</div><div class="opt">d) Soybean</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Wheat</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">13.</span><span class="q-text">Which of the following is an oilseed crop?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Rice</div><div class="opt">b) Maize</div>
+        <div class="opt">c) Mustard</div><div class="opt">d) Wheat</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">c) Mustard</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">14.</span><span class="q-text">What happens to grain moisture when it is left in very humid air?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) It decreases</div><div class="opt">b) It increases (adsorption)</div>
+        <div class="opt">c) It stays the same always</div><div class="opt">d) It converts to oil</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) It increases (adsorption)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">15.</span><span class="q-text">The temperature inside a greenhouse compared to outside on a sunny day is generally:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Lower</div><div class="opt">b) Higher</div>
+        <div class="opt">c) Exactly the same</div><div class="opt">d) Always 0°C</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Higher</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">16.</span><span class="q-text">Ventilation in a greenhouse helps to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Block sunlight</div><div class="opt">b) Remove excess heat and maintain CO₂ levels</div>
+        <div class="opt">c) Add fertiliser to plants</div><div class="opt">d) Prevent all air movement</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Remove excess heat and maintain CO₂ levels</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">17.</span><span class="q-text">A screw conveyor moves material by the rotation of a:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Circular saw</div><div class="opt">b) Helical screw (auger)</div>
+        <div class="opt">c) Rubber belt</div><div class="opt">d) Fan blade</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Helical screw (auger)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">18.</span><span class="q-text">In drying, the moisture is transferred from grain to the:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Surrounding soil</div><div class="opt">b) Drying air</div>
+        <div class="opt">c) Storage bin walls</div><div class="opt">d) Neighbouring grain</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Drying air</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">19.</span><span class="q-text">Photosynthesis in plants requires:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Darkness and cold</div><div class="opt">b) Sunlight, CO₂, and water</div>
+        <div class="opt">c) Only fertiliser</div><div class="opt">d) Nitrogen gas only</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Sunlight, CO₂, and water</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">20.</span><span class="q-text">Which of the following materials stores heat well in a passive solar greenhouse?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) A thin plastic sheet</div><div class="opt">b) A water-filled dark barrel</div>
+        <div class="opt">c) A white painted wall</div><div class="opt">d) An air vent</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) A water-filled dark barrel</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">21.</span><span class="q-text">Evaporative cooling works by converting liquid water to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Ice</div><div class="opt">b) Water vapour, absorbing heat in the process</div>
+        <div class="opt">c) Chemical energy</div><div class="opt">d) Electrical energy</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Water vapour, absorbing heat in the process</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">22.</span><span class="q-text">A dryer that uses trays to hold food items and blows warm air over them is called a:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Deep bed dryer</div><div class="opt">b) Tray dryer</div>
+        <div class="opt">c) Fluidized bed dryer</div><div class="opt">d) Solar dryer</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Tray dryer</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">23.</span><span class="q-text">Which property describes how easily a grain pile slides: the steepest stable pile angle?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Bulk density</div><div class="opt">b) Angle of repose</div>
+        <div class="opt">c) Sphericity</div><div class="opt">d) Porosity</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Angle of repose</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">24.</span><span class="q-text">The Sun is a source of __________ energy.</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Nuclear (fission)</div><div class="opt">b) Solar / radiant</div>
+        <div class="opt">c) Chemical</div><div class="opt">d) Electrical</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Solar / radiant</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">25.</span><span class="q-text">Material handling equipment is used in a grain processing plant to:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Cook grain</div><div class="opt">b) Move grain from one location to another within the plant</div>
+        <div class="opt">c) Change the chemical composition of grain</div><div class="opt">d) Sell grain to customers</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Move grain from one location to another within the plant</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">26.</span><span class="q-text">EMC stands for:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Energy Management Coefficient</div><div class="opt">b) Equilibrium Moisture Content</div>
+        <div class="opt">c) Evaporation Moisture Curve</div><div class="opt">d) Electric Motor Controller</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Equilibrium Moisture Content</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">27.</span><span class="q-text">Which of the following is a pulse crop?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Wheat</div><div class="opt">b) Chickpea (chana)</div>
+        <div class="opt">c) Mustard</div><div class="opt">d) Sugarcane</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Chickpea (chana)</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">28.</span><span class="q-text">To save energy, which type of greenhouse heating uses the structure itself to trap solar heat without any motor or pump?</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Active solar</div><div class="opt">b) Passive solar</div>
+        <div class="opt">c) Electric resistance heating</div><div class="opt">d) Geothermal forced heating</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Passive solar</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">29.</span><span class="q-text">The process of removing water from food to increase its shelf life is called:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Fermentation</div><div class="opt">b) Dehydration</div>
+        <div class="opt">c) Germination</div><div class="opt">d) Filtration</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Dehydration</div></div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="mcq-q"><span class="q-num">30.</span><span class="q-text">A greenhouse is most useful for a farmer who wants to grow crops:</span></div>
+      <div class="mcq-options">
+        <div class="opt">a) Only during the rainy season</div><div class="opt">b) Throughout the year, regardless of outside weather</div>
+        <div class="opt">c) Only near rivers</div><div class="opt">d) Only at night</div>
+      </div>
+      <div class="answer-row"><div class="answer-chip">b) Throughout the year, regardless of outside weather</div></div>
+    </div>
+
+  </div><!-- end mcq-C -->
+
+  <div class="section-divider"><span>Section II — Easy Long Answer Questions (10 Marks Each)</span></div>
+  <div class="lq-list" id="lq-C">
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L1.</span>
+        <span class="lq-text">What is a greenhouse? Explain its importance in agriculture. Name and briefly describe any FOUR types of greenhouses with a simple sketch description.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Definition:</strong> A greenhouse (also called a glasshouse or polyhouse) is an enclosed structure with transparent or translucent walls and roof, designed to grow plants under a controlled environment. It allows year-round cultivation regardless of outside weather conditions.</p>
+          <p><strong>Importance of Greenhouse Agriculture:</strong></p>
+          <ul>
+            <li>Enables cultivation during off-season periods — tomatoes in winter, for example.</li>
+            <li>Protects crops from frost, strong winds, heavy rain, and pests.</li>
+            <li>Allows controlled temperature and humidity for maximum plant growth.</li>
+            <li>Uses water more efficiently — up to 70% less water than open-field irrigation.</li>
+            <li>Allows production of high-value crops (flowers, exotic vegetables) for export.</li>
+            <li>Reduces use of chemical pesticides by acting as a physical barrier.</li>
+          </ul>
+          <p><strong>Types of Greenhouses:</strong></p>
+          <ul>
+            <li><strong>Lean-to Greenhouse:</strong> Built against an existing wall (usually south wall of a building). Simple, low cost. Good for small home gardens. Half the roof is supported by the wall. Suited to growing herbs and small plants.</li>
+            <li><strong>Even-span Greenhouse:</strong> Two equally sloped roof sections meeting at a ridge. Free-standing, symmetrical structure. Most common type used in schools and small farms. Provides uniform light distribution.</li>
+            <li><strong>Quonset Greenhouse:</strong> Semi-circular (half-round) arch shape. Single PE film or polycarbonate covering. Easy to construct with metal hoops. Popular in India for low-cost polyhouse cultivation of vegetables.</li>
+            <li><strong>Gable Roof (A-frame) Greenhouse:</strong> Traditional greenhouse with steep triangular roof. Allows good snow runoff. Made of glass or polycarbonate. Suitable for cold climates.</li>
+            <li><strong>Multi-span Greenhouse:</strong> Several spans connected together sharing common walls. Large commercial operations. More economical to heat and cool per unit area.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Greenhouses are essential tools of modern agriculture that overcome climatic limitations and allow intensive, high-quality crop production throughout the year.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L2.</span>
+        <span class="lq-text">What are the physical properties of grain? Explain bulk density, porosity, and angle of repose with examples. Why are these properties important in agricultural engineering?</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Physical Properties of Grain:</strong> Physical properties are measurable characteristics related to the size, shape, density, and surface characteristics of grains. They are critical for designing storage, handling, and processing equipment.</p>
+          <p><strong>1. Bulk Density:</strong></p>
+          <ul>
+            <li><strong>Definition:</strong> Mass of grain per unit volume of the grain bulk (including inter-grain voids).</li>
+            <li><strong>Unit:</strong> kg/m³ or g/L.</li>
+            <li><strong>Typical values:</strong> Wheat: 750–800 kg/m³; Maize: 720–760 kg/m³; Paddy: 570–600 kg/m³.</li>
+            <li><strong>Importance:</strong> Used to calculate the weight of grain that can be stored in a bin of known volume. Example: A 100 m³ silo stores 100 × 750 = 75,000 kg of wheat. Also used to design conveyor belt loads, bin capacities, and truck loading.</li>
+          </ul>
+          <p><strong>2. Porosity:</strong></p>
+          <ul>
+            <li><strong>Definition:</strong> The fraction (or percentage) of void space in a grain bulk relative to the total volume. Porosity = (Void volume / Total bulk volume) × 100.</li>
+            <li><strong>Typical values:</strong> 35–45% for most cereals.</li>
+            <li><strong>Importance:</strong> Determines how easily air can flow through the grain mass in dryers and aeration systems. High porosity → less resistance to airflow → fan needs less power. Low porosity → high resistance → need more powerful fans. Calculated as: Porosity = 1 – (Bulk density / True density).</li>
+          </ul>
+          <p><strong>3. Angle of Repose:</strong></p>
+          <ul>
+            <li><strong>Definition:</strong> The steepest angle (from horizontal) at which a grain pile remains stable without the grains sliding or rolling down.</li>
+            <li><strong>Typical values:</strong> Wheat: 25–30°; Maize: 25–28°; Soybean: 20–25°.</li>
+            <li><strong>Importance:</strong> Determines the slope of hopper walls — the hopper must be steeper than the angle of repose for grain to flow freely. Also determines the shape of grain piles in open storage. Affects bin discharge cone design, auger inclination limits, and conveyor belt incline angles.</li>
+          </ul>
+          <p><strong>Other important physical properties:</strong> Size (length, width, thickness), sphericity, surface texture, colour — all used in grading, sorting, and screen design.</p>
+          <p><strong>Conclusion:</strong> Physical properties form the foundation of post-harvest engineering. Without these values, engineers cannot correctly size bins, design dryers, or select appropriate conveyors.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L3.</span>
+        <span class="lq-text">Explain what is drying and dehydration of agricultural produce. Describe any THREE methods of drying grain with their advantages and disadvantages.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>What is Drying?</strong> Drying is the process of removing moisture (water) from an agricultural material by supplying heat to convert the water into vapour, which is carried away by air. The goal is to reduce moisture content to a safe level that prevents spoilage during storage.</p>
+          <p><strong>What is Dehydration?</strong> Dehydration is a more intensive form of drying where moisture is reduced to a very low level (typically below 5% wet basis) to greatly extend the shelf life of food products like dried fruits, vegetables, and spices. Dehydration also implies some change in texture and flavour compared to the fresh product.</p>
+          <p><strong>Why dry grain?</strong> Freshly harvested grain contains 18–25% moisture. Safe storage requires moisture below 13–14% (wet basis). Moist grain supports fungal growth and insect activity, causing losses in quality and quantity.</p>
+          <p><strong>Method 1 — Open Sun Drying:</strong></p>
+          <ul>
+            <li>Grain spread on clean ground, mat, or concrete floor under sunlight.</li>
+            <li>Turned periodically for uniform drying. Natural air and sunlight provide energy.</li>
+            <li><strong>Advantages:</strong> Zero cost for energy; simple and traditional; no equipment needed.</li>
+            <li><strong>Disadvantages:</strong> Slow; weather-dependent; contamination by dust, birds, rain possible; labour-intensive (turning, collecting in rain).</li>
+          </ul>
+          <p><strong>Method 2 — Solar Dryer:</strong></p>
+          <ul>
+            <li>An enclosed box or cabinet with transparent cover (glass or PE). Solar radiation trapped inside heats air; heated air passes over the grain placed on trays or a mesh floor.</li>
+            <li>Temperature inside 50–70°C; protected from rain, dust, and insects.</li>
+            <li><strong>Advantages:</strong> Uses free solar energy; higher temperature than open sun; hygienic; low operating cost.</li>
+            <li><strong>Disadvantages:</strong> Works only during daylight; not suitable for continuous large-scale operations; depends on sunshine availability.</li>
+          </ul>
+          <p><strong>Method 3 — Flat Bed Dryer:</strong></p>
+          <ul>
+            <li>Mechanically driven; grain spread in a shallow layer (15–30 cm) on a perforated metal floor. A fan forces hot air (from a burner or electric heater) upward through the grain layer uniformly.</li>
+            <li><strong>Advantages:</strong> Relatively uniform drying; medium capacity; suitable for cooperative level; grain turned manually or mechanically for improved uniformity; can dry paddy from 22% to 14% in 4–6 hours.</li>
+            <li><strong>Disadvantages:</strong> Requires fuel/electricity; mechanical maintenance needed; lower capacity than deep bed commercial dryers.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> The choice of drying method depends on scale, available resources, crop type, and required drying speed. Combining solar pre-drying with mechanical finishing is an energy-efficient approach for small-scale farmers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L4.</span>
+        <span class="lq-text">What is a conveyor? Name FOUR types of conveyors used in grain handling. Explain the working of a belt conveyor and a bucket elevator in simple terms.</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>What is a Conveyor?</strong> A conveyor is a mechanical device used to continuously transport bulk materials (like grain, flour, or seeds) from one place to another within a processing plant, farm, or storage facility. It reduces manual labour and speeds up material handling operations.</p>
+          <p><strong>Four Types of Conveyors in Grain Handling:</strong></p>
+          <ul>
+            <li>Belt Conveyor</li>
+            <li>Screw Conveyor (Auger)</li>
+            <li>Bucket Elevator (vertical conveyor)</li>
+            <li>Pneumatic Conveyor</li>
+          </ul>
+          <p><strong>Working of a Belt Conveyor:</strong></p>
+          <ul>
+            <li>An endless loop of flat rubber or canvas belt is stretched between two drums (pulleys) — one at each end of the conveyor.</li>
+            <li>A motor rotates the drive pulley, which moves the belt. Idler rollers support the belt along its length.</li>
+            <li>Grain is loaded onto one end (feed end) of the belt from a hopper or chute. The moving belt carries the grain forward to the other end (discharge end), where it falls off into a bin, truck, or next process unit.</li>
+            <li>Belt conveyors work best for horizontal or slightly inclined transport (up to 18° for grain). They are gentle on grain and can handle large volumes at low cost.</li>
+            <li><strong>Example application:</strong> Moving paddy from the drying floor to the cleaning machine.</li>
+          </ul>
+          <p><strong>Working of a Bucket Elevator:</strong></p>
+          <ul>
+            <li>Designed for vertical lifting of grain. It consists of an endless belt or chain to which small metal or plastic buckets are attached at regular intervals.</li>
+            <li>The belt runs inside an enclosed vertical casing (called the leg). At the bottom (boot), the rotating buckets scoop grain from the inlet.</li>
+            <li>The loaded buckets travel upward inside the enclosed leg. At the top (head), as the buckets pass over the top drum, grain is thrown out by centrifugal force (or gravity) into a discharge spout.</li>
+            <li>Empty buckets travel back down on the other side of the belt.</li>
+            <li><strong>Example application:</strong> Lifting cleaned wheat from ground level to the top of a storage silo (5–30 m height).</li>
+          </ul>
+          <p><strong>Comparison:</strong></p>
+          <ul>
+            <li>Belt conveyor: horizontal/inclined transport; gentle; versatile.</li>
+            <li>Bucket elevator: vertical transport only; compact footprint; efficient for tall storage facilities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-item" onclick="toggleLQ(this)">
+      <div class="lq-head">
+        <span class="lq-num">L5.</span>
+        <span class="lq-text">What is irrigation in a greenhouse? Explain any TWO types of irrigation systems used in greenhouses. Why is drip irrigation preferred over flood irrigation in greenhouses?</span>
+        <span class="lq-marks">10 M</span>
+        <span class="lq-arrow">▶</span>
+      </div>
+      <div class="lq-answer">
+        <div class="lq-answer-inner">
+          <h4>Model Answer</h4>
+          <p><strong>Irrigation in Greenhouse:</strong> Irrigation is the artificial supply of water to plants. Inside a greenhouse, because there is no natural rainfall, all water must be supplied through an irrigation system. The goal is to give each plant the right amount of water at the right time, at the root zone, efficiently.</p>
+          <p><strong>Type 1 — Drip Irrigation (Trickle Irrigation):</strong></p>
+          <ul>
+            <li>Water is supplied through a network of main pipes → sub-main pipes → lateral pipes → emitters (drippers).</li>
+            <li>Each emitter (dripper) releases water drop by drop directly at the base of the plant (root zone).</li>
+            <li>Flow rate per emitter: typically 1–4 litres per hour.</li>
+            <li>Fertilisers can be injected directly into the system (Fertigation).</li>
+            <li><strong>Advantages:</strong> Very water-efficient (up to 90% application efficiency); no wetting of leaves reduces disease; suitable for rows of tomatoes, cucumbers, peppers.</li>
+          </ul>
+          <p><strong>Type 2 — Sprinkler / Overhead Irrigation:</strong></p>
+          <ul>
+            <li>Water is pumped under pressure through pipes to overhead sprinkler nozzles attached to the greenhouse structure above the crop.</li>
+            <li>Sprinklers rotate or oscillate, distributing water as fine droplets over the crop canopy.</li>
+            <li>Suitable for: leafy vegetables (lettuce, spinach), seedling nurseries, bedding plants, and establishment of transplants.</li>
+            <li><strong>Advantages:</strong> Good coverage; cools the crop; increases humidity; suitable for young seedlings and dense plantings.</li>
+            <li><strong>Disadvantages:</strong> Wets leaves → increases fungal disease risk; not suitable for crops prone to foliar disease (tomatoes).</li>
+          </ul>
+          <p><strong>Why Drip is Preferred over Flood Irrigation in Greenhouses:</strong></p>
+          <ul>
+            <li><strong>Water saving:</strong> Flood irrigation wastes water by wetting paths, walls, and non-plant areas; drip targets only the root zone. Saves 50–70% water.</li>
+            <li><strong>Disease control:</strong> Flood irrigation keeps the entire floor wet, promoting fungal diseases, algae, and pythium root rot. Drip keeps foliage and pathways dry.</li>
+            <li><strong>No floor drainage problems:</strong> Flood irrigation requires significant drainage infrastructure; drip avoids waterlogging.</li>
+            <li><strong>Uniform water application:</strong> Drip ensures every plant receives equal water; flood irrigation is uneven — plants near the entry point receive more.</li>
+            <li><strong>Compatible with fertigation:</strong> Soluble fertilisers easily injected into drip system.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Drip irrigation is the standard for modern greenhouses because it optimises water use, maintains plant health, and simplifies nutrient management — leading to higher yields and better quality produce.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end lq-C -->
+</div><!-- end set-C -->
+
+<footer>
+  Greenhouse Technology &amp; Post-Harvest Engineering &nbsp;·&nbsp; Three-Set Question Paper &nbsp;·&nbsp; Sets A, B, C
+</footer>
+
+<script>
+  function switchSet(s) {
+    document.querySelectorAll('.set-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('set-' + s).classList.add('active');
+    document.querySelector('.tab[data-set="' + s + '"]').classList.add('active');
+  }
+
+  function toggleLQ(item) {
+    item.classList.toggle('open');
+  }
+
+  function showAll(set) {
+    const panel = document.getElementById('set-' + set);
+    panel.querySelectorAll('.answer-row').forEach(r => r.classList.add('visible'));
+    panel.querySelectorAll('.lq-item').forEach(i => i.classList.add('open'));
+  }
+
+  function hideAll(set) {
+    const panel = document.getElementById('set-' + set);
+    panel.querySelectorAll('.answer-row').forEach(r => r.classList.remove('visible'));
+    panel.querySelectorAll('.lq-item').forEach(i => i.classList.remove('open'));
+  }
+</script>
+</body>
+</html>
